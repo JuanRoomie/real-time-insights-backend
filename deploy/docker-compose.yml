@@ -1,0 +1,15 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:15
+    container_name: lossprev_db
+    environment:
+      POSTGRES_USER: roomie
+      POSTGRES_PASSWORD: roomie
+      POSTGRES_DB: lossprev
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
