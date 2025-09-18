@@ -6,8 +6,6 @@ CREATE TABLE IF NOT EXISTS station (
   is_active  BOOLEAN DEFAULT TRUE
 );
 
--- Renombramos logicalmente "incident" a un evento de visión genérico
--- (puedes dejar el nombre; ahora soporta más tipos)
 CREATE TABLE IF NOT EXISTS incident (
   incident_id BIGSERIAL PRIMARY KEY,
   ts          TIMESTAMPTZ NOT NULL,
@@ -20,7 +18,7 @@ CREATE TABLE IF NOT EXISTS incident (
   -- entidad y semántica
   type        TEXT,   -- THEFT | DETECTION | CROSSING | PRESENCE | PURCHASE ...
   subject     TEXT,   -- product | person | vehicle ...
-  rule        TEXT,   -- compat: sigue guardando si lo mandas
+  rule        TEXT,   
 
   -- objeto detectado
   track_id    INT,
