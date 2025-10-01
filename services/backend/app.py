@@ -4,6 +4,7 @@ from core.config import CORS_ORIGINS
 from domains.events.router import router as events_router
 from domains.loss_prevention.router import router as lp_router
 from domains.retail.router import router as retail_router
+from domains.selfcheckout.router import router as sc_router
 
 
 app = FastAPI(title="Roomie Vision Backend")
@@ -36,3 +37,5 @@ async def ws_endpoint(ws: WebSocket):
 app.include_router(events_router)
 app.include_router(lp_router)
 app.include_router(retail_router)
+app.include_router(sc_router)
+
